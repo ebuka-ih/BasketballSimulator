@@ -14,7 +14,7 @@ class GameRegistry {
     int nextId = 0;
 
     public:
-    GameRegistry() = default;
+    explicit GameRegistry() = default;
     [[nodiscard]] int createGame(Game::GameType type, Team* home = nullptr, Team* away = nullptr);
     [[nodiscard]] bool loadGame(int gameID);
     [[nodiscard]] bool saveGame(int gameID);

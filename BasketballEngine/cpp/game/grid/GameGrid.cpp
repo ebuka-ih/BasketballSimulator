@@ -14,12 +14,17 @@ int GameGrid::getRows() const {
 int GameGrid::getColumns() const {
     return columns;
 }
-void GameGrid::setCoordinate(Player& player, const Coordinate &coordinate) {
+bool GameGrid::setCoordinate(Player& player, const Coordinate &coordinate) {
+    if ((coordinate.x == 1 || coordinate.x == 93) && coordinate.y == 25) {
+        return false;
+    }
     player.setCoordinate(coordinate);
+    /*
     if (ranges::find(players, &player) == players.end()) {
         players.push_back(&player);
     }
-
+    */
+    return true;
 }
 void GameGrid::remove(Player &player) {
 

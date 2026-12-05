@@ -17,8 +17,7 @@
 using namespace std;
 
 
-class Team {
-    const int id;
+class Team : public PersistentObject{
     vector<unique_ptr<Player>> players;
     //const set<Contract> contracts;
     int wins = 0;
@@ -26,6 +25,8 @@ class Team {
     int regularSeasonWins = 0;
     int regularSeasonLosses = 0;
     double totalBalance = 0;
+
+
     Fanbase fanbase;
     unique_ptr<Coach> coach;
     unique_ptr<Analyst> analyst;
@@ -34,13 +35,20 @@ class Team {
     Arena arena;
     // Streak streak;
 public:
-    explicit Team(int id);
+    std::string abbreviationTemp = "AFK";
+    int moneyTemp = 800000;
+    int budgetTemp = 100000;
+    int fansTemp = 10000;
+    std::string cityTemp = "BANANA CITY";
+
+    explicit Team();
+    explicit Team(const int id) : PersistentObject(id), fanbase(Fanbase(*this)), arena(*this) {
+    }
     void addPlayer(Player& player);
     void removePlayer(int playerId);
     [[nodiscard]] vector<unique_ptr<Player>>& getPlayers() { return players; }
     [[nodiscard]] const vector<unique_ptr<Player>>& getPlayers() const { return players; }
 
-    [[nodiscard]] int getId() const { return id; }
     [[nodiscard]] int getWins() const { return wins; }
     [[nodiscard]] int getLosses() const { return losses; }
     [[nodiscard]] int getRegularSeasonWins() const { return regularSeasonWins; }

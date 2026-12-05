@@ -1,25 +1,29 @@
-using Basketball.Views.Game;
+using System;
+using Avalonia.Controls;
+using BasketballEngine.Desktop.Views;
+using BasketballEngine.Desktop.Views.Game;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 namespace BasketballEngine.Desktop.ViewModels;
 
-public partial class MainViewModel : ViewModelBase
+public partial class MainViewModel : ObservableObject
 {
-    [ObservableProperty] private ViewModelBase? _currentViewModel;
-    
-    public GamePanelViewModel GamePanel { get; }
-
-    public MainViewModel()
+    [ObservableProperty]
+    private  UserControl _currentView = new HomeView();
+    [RelayCommand]
+    private void NavigatePanel()
     {
-        GamePanel = new GamePanelViewModel();
-        CurrentViewModel = this;
+        CurrentView = new GamePanelView();
     }
     [RelayCommand]
-    private void ShowGamePanel()
+    private void NavigateGame()
     {
-        
-        CurrentViewModel = GamePanel;
-        
+        CurrentView = new GameView();
+    }
+    [RelayCommand]
+    private void NavigateHome()
+    {
+        CurrentView = new HomeView();
     }
 }

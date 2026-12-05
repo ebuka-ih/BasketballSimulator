@@ -1,0 +1,13 @@
+//
+// Created by william on 11/30/2026.
+//
+
+#ifndef BASKETBALLENGINE_DRAFTLOTTERY_H
+#define BASKETBALLENGINE_DRAFTLOTTERY_H
+
+
+class DraftLottery {
+};
+
+
+#endif //BASKETBALLENGINE_DRAFTLOTTERY_H

@@ -1,10 +1,11 @@
-﻿<Window xmlns="https://github.com/avaloniaui"
+﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:controls="clr-namespace:Basketball.Controls"
-             mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="600"
-             x:Class="Basketball.Views.Game.GameView">
+             mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="900"
+             x:Class="BasketballEngine.Desktop.Views.Game.GameView"
+             Unloaded="OnUnloaded">
     <Grid>
         <Viewbox 
             MaxWidth="550"
@@ -207,5 +208,5 @@
             </Border>
         </Viewbox>
     </Grid>
-</Window>
+</UserControl>
  

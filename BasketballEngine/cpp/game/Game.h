@@ -13,7 +13,7 @@
 class Arena;
 class Player;
 
-class Game {
+class Game : public PersistentObject{
 public:
     enum class GameType {
         REGULAR_SEASON,
@@ -41,7 +41,6 @@ public:
         OVERTIME
     };
 private:
-    int id;
 
     int quarter = 1;
     int quarterDuration = 15;
@@ -76,7 +75,6 @@ public:
     void setHome(Team& home);
     void setAway(Team& away);
 
-    [[nodiscard]] int getId() const { return id; }
     [[nodiscard]] Team* getWinner() const { return winner; }
     [[nodiscard]] Team* getLoser() const { return loser; }
     [[nodiscard]] Team* getHome() const { return home; }
@@ -102,7 +100,7 @@ public:
     [[nodiscard]] int getQuarterDuration() const { return quarterDuration; }
     [[nodiscard]] int getHalftimeDuration() const { return halftimeDuration; }
     [[nodiscard]] bool isFinished() const { return phase == GamePhase::FINISHED; }
-    void play();
+    bool start();
     void tick();
     void advanceGame();
 };

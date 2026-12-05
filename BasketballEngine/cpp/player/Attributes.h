@@ -2,14 +2,13 @@
 // Created by william on 9/10/2026.
 //
 
-#ifndef SIMULATIONENGINE_STATS_H
-#define SIMULATIONENGINE_STATS_H
-#include <iostream>
-#include <ostream>
+#ifndef BASKETBALLENGINE_ATTRIBUTES_H
+#define BASKETBALLENGINE_ATTRIBUTES_H
+#include <algorithm>
 #include <stdexcept>
 
 
-class Stats {
+class Attributes {
     int finishing;
     int midrange;
     int threePoint;
@@ -30,16 +29,21 @@ class Stats {
     int consistency;
     int confidence;
 
+    static int validate(const int value) {
+        return ranges::clamp(value, 0, 100);
+    }
     public:
-    Stats() : finishing(50), midrange(50), threePoint(50), fourPoint(50),
+    Attributes() : finishing(0), midrange(0), threePoint(0), fourPoint(0),
               ballHandling(50), passing(50),
               physicalDefense(50), perimeterDefense(50), stealing(50),
               blocking(50), rebounding(50),
               speed(50), stamina(50),
-              clutch(50), consistency(50), confidence(50) {}
-    explicit Stats(const int (&stats)[16]) : finishing(stats[0]), midrange(stats[1]), threePoint(stats[2]), fourPoint(stats[3]), ballHandling(stats[4]), passing(stats[5]),
-                                             physicalDefense(stats[6]), perimeterDefense(stats[7]), stealing(stats[8]), blocking(stats[9]), rebounding(stats[10]),
-                                             speed(stats[11]), stamina(stats[12]), clutch(stats[13]), consistency(stats[14]), confidence(stats[15]) {}
+              clutch(50), consistency(0), confidence(50) {}
+    explicit Attributes(const int (&stats)[16]) : finishing(validate(stats[0])), midrange(validate(stats[1])), threePoint(validate(stats[2])),
+                                             fourPoint(validate(stats[3])), ballHandling(validate(stats[4])), passing(validate(stats[5])),
+                                             physicalDefense(validate(stats[6])), perimeterDefense(validate(stats[7])), stealing(validate(stats[8])),
+                                             blocking(validate(stats[9])), rebounding(validate(stats[10])),speed(validate(stats[11])),
+                                             stamina(validate(stats[12])), clutch(validate(stats[13])), consistency(validate(stats[14])), confidence(validate(stats[15])) {}
     [[nodiscard("finishing ignored")]]int getFinishing() const { return finishing; }
     [[nodiscard("midrange ignored")]]int getMidrange() const { return midrange; }
     [[nodiscard("three point ignored")]]int getThreePoint() const { return threePoint; }
@@ -56,25 +60,40 @@ class Stats {
     [[nodiscard("clutch ignored")]]int getClutch() const { return clutch; }
     [[nodiscard("consistency ignored")]]int getConsistency() const { return consistency; }
     [[nodiscard("confidence ignored")]]int getConfidence() const { return confidence; }
+    void setConsistency(const int value) {
+        this->consistency = value;
+    }
+    void setFinishing(const int value) { this->finishing = validate(value); }
+    void setMidrange(const int value) { this->midrange = validate(value); }
+    void setThreePoint(const int value) { this->threePoint = validate(value); }
+    void setFourPoint(const int value) { this->fourPoint = validate(value); }
+    void setBallHandling(const int value) { this->ballHandling = validate(value); }
+    void setPhysicalDefense(const int value) { this->physicalDefense = validate(value); }
+    void setPerimeterDefense(const int value) { this->perimeterDefense = validate(value); }
+    void setStealing(const int value) { this->stealing = validate(value); }
+    void setSpeed(const int value) { this->speed = validate(value); }
+    void setStamina(const int value) { this->stamina = validate(value); }
+    void setClutch(const int value) { this->clutch = validate(value); }
+    void setBlocking(const int value) { this->blocking = validate(value); }
+    void setPassing(const int value) { this->passing = validate(value); }
+    void setRebounding(const int value) { this->rebounding = validate(value); }
+    void setConfidence(const int value) { this->confidence = validate(value); }
+
     [[nodiscard]] int getShootingStat(const ShotZone zone) const {
         switch (zone) {
             case ShotZone::CLOSE_RANGE:
-                cout << "SHOOTING STAT (FINISHING): " << finishing << endl;
                 return finishing;
 
             case ShotZone::MID_RANGE:
             case ShotZone::DEEP_TWO:
-                cout << "SHOOTING STAT (MID RANGE): " << midrange << endl;
                 return midrange;
 
             case ShotZone::THREE_POINT:
             case ShotZone::DEEP_THREE:
-                cout << "SHOOTING STAT (THREE POINT): " << threePoint << endl;
                 return threePoint;
 
             case ShotZone::FOUR_POINT:
             case ShotZone::DEEP_FOUR:
-                cout << "SHOOTING STAT (FOUR POINT): " << fourPoint << endl;
                 return fourPoint;
         }
         throw std::invalid_argument("Invalid shot zone");
@@ -82,4 +101,4 @@ class Stats {
 };
 
 
-#endif //SIMULATIONENGINE_STATS_H
+#endif //BASKETBALLENGINE_ATTRIBUTES_H

@@ -25,6 +25,11 @@ public class ViewLocator : IDataTemplate
         {
             name = "BasketballEngine.Desktop.Views.Game.GamePanelView";
         }
+        if (param.GetType().Name == "GameViewModel")
+        {
+            Console.WriteLine("YES IT WAS FOUND");
+            name = "BasketballEngine.Desktop.Views.Game.GameView";
+        }
         var type = typeof(ViewLocator).Assembly.GetType(name);
         
         if (type != null)

@@ -1,4 +1,5 @@
-﻿using Avalonia;
+﻿using System;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 using Basketball.Services;
@@ -39,13 +40,13 @@ public class CourtGridControl : Control
                         context.DrawEllipse(Brushes.Cyan, null, center, radius, radius);
                         break;
                     default:
-                        //context.DrawEllipse(Brushes.Gray, null, center, radius, radius);
+                        context.DrawEllipse(Brushes.Gray, null, center, radius, radius);
                         break;
                 }
             }
         }
-        if (_home is { } homeTeam)
-            DrawPlayers(context, homeTeam,  new SolidColorBrush(Color.Parse("#a635fc")));
+        if (_home is { } homeTeam) 
+            DrawPlayers(context, homeTeam, new SolidColorBrush(Color.Parse("#a635fc")));
 
         if (_away is { } awayTeam)
             DrawPlayers(context, awayTeam, new SolidColorBrush(Color.Parse("#119909")));
@@ -53,17 +54,17 @@ public class CourtGridControl : Control
 
     private void DrawPlayers(DrawingContext context, TeamSnapshot team, IBrush brush)
     {
+        
         var cellWidth = Bounds.Width / columns;
         var cellHeight = Bounds.Height / rows;
 
         const double radius = 5;
 
-        foreach (var player in team.Players)
+        foreach (var player in team.GetPlayers())
         {
-            if (!player.HasCoordinate)
+            if (!player.HasValidCoordinate)
                 continue;
-
-            var coordinate = player.coordinate;
+            var coordinate = player.Coordinate;
 
             var center = new Point(
                 (coordinate.X + 0.5) * cellWidth,

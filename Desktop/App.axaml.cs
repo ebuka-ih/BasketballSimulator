@@ -26,5 +26,8 @@ public partial class App : Application
             };
         }
         base.OnFrameworkInitializationCompleted();
+        var success = EngineBridge.CreateBasketballEngine();
+        Console.WriteLine("Initialization: "  + success);
+        EngineBridge.hello();
     }
 }

@@ -1,15 +1,26 @@
 #include "Game.h"
 
 #include <algorithm>
+#include <chrono>
 #include <iostream>
 #include <sstream>
+#include <thread>
+
+#include "PlayerActions.h"
 using namespace std;
-Game::Game(int id, GameType type, Team* home, Team* away) : id(id), grid(GameGrid(*this)), clock(*this), gameType(type), home(home),
+Game::Game(int id, GameType type, Team* home, Team* away) : PersistentObject(id), grid(GameGrid(*this)), clock(*this), gameType(type), home(home),
                                                             away(away), homeStats(*home, id), awayStats(*away, id) {
 }
 
-void Game::play() {
+bool Game::start() {
+    if (phase != GamePhase::SCHEDULED) {
+        return false;
+    }
     phase = GamePhase::IN_PROGRESS;
+
+    clock.start();
+
+    return true;
 }
 
 void Game::tick() {

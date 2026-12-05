@@ -6,10 +6,11 @@
 #include <iostream>
 
 #include "Game.h"
+#include "../loggers/ShotLogger.h"
 #include "../player/Player.h"
 using namespace std;
 #include <random>
-
+#include "../loggers/ShotLogger.h"
 static std::mt19937 rng{std::random_device{}()};
 
 double randomVariation(const double min, const double max) {
@@ -17,63 +18,65 @@ double randomVariation(const double min, const double max) {
     return distribution(rng);
 }
 
-PossessionLog::ShotOutcome PlayerActions::shoot(const Game& game, const Player &player) {
+PossessionLog::ShotOutcome PlayerActions::shoot(const Game& game, const Player &player, ShotLogger& logger) {
     const auto context = ShotContext {   player.getCoordinate().value(), game.getBasketCoordinate(player), 0, 0 };
     const double distance = context.getDistance();
-    if (const ShotTrajectory trajectory = calculateTrajectory(player, context); trajectory.shotMade(distance)) {
+    const ShotTrajectory trajectory = calculateTrajectory(player, context);
+    const bool made = trajectory.shotMade(distance);
+    logger.logShot(player, context, trajectory, made);
+    if (made) {
         return PossessionLog::ShotOutcome::MADE;
     }
     return PossessionLog::ShotOutcome::MISSED;
 }
 
-double PlayerActions::calculateVelocity(const Player& player, const ShotContext& context) {
-
-    const double idealVelocity =  ShotContext::calculateIdealVelocity(context.getDistance());
-    const Stats stats = player.getStats();
-
-    const double consistency = stats.getShootingStat(context.getShotZone()) / 100.0;
-    const double variation = 1.5 * (1.0 - consistency);
-
-    double velocity = idealVelocity + randomVariation(-variation, variation);
-    velocity *= 1.0 - 0.0015 * context.fatigue;
-    velocity *= 1.0 - 0.0005 * context.pressure;
-    return velocity;
-}
-double PlayerActions::calculateLaunchAngle(const Player& player, const ShotContext& context, const double distance, const double velocity, const double initialHeight, const double targetHeight) {
-    double low = 0.0;
-    double high = 89.0;
-    for (int i = 0; i < 20; i++) {
-        constexpr double PI = 3.14159265358979323846;
-        constexpr double GRAVITY = 32.174;
-        const double angle = (low + high) / 2.0;
-        const double radians = angle * PI / 180.0;
-
-        const double height =
-            initialHeight
-            + distance * std::tan(radians)
-            - (GRAVITY * distance * distance) /
-              (2.0 * velocity * velocity *
-               std::pow(std::cos(radians), 2));
-
-        if (height < targetHeight) {
-            low = angle;
-        } else {
-            high = angle;
-        }
-    }
-    const Stats stats = player.getStats();
-    static std::mt19937 generator(std::random_device{}());
-
-    const double consistency = std::clamp(stats.getShootingStat(context.getShotZone()) / 100.0, 0.0, 1.0);
-    constexpr double MAX_DEVIATION = 7.5;
-    const double standardDeviation = (1.0 - consistency) * MAX_DEVIATION;
-    normal_distribution distribution(0.0, standardDeviation);
-    return (low + high) / 2.0 + distribution(generator);
-}
 ShotTrajectory PlayerActions::calculateTrajectory(const Player& player, const ShotContext& context) {
     constexpr double height = 6.0;
-    const double velocity = calculateVelocity(player, context);
-    const double angle = calculateLaunchAngle(player, context, context.getDistance(), velocity, height, 10.0);
-    return { velocity, angle,height };
+    const double shooting = player.getAttributes().getShootingStat(context.getShotZone()) / 100.0;
+    const double consistency = player.getAttributes().getConsistency() / 100.0;
+    const auto [velocity, angle] = ShotContext::calculateIdealShot(context.getDistance(), height);
+
+    const double shootingCurve = std::pow(shooting, 0.85);
+
+    const double minError = 2.0 + (1.0 - shootingCurve) * 25.0;
+    const double maxError = 3.0 + (1.0 - shootingCurve) * 30.0;
+
+    const double consistencyCurve = consistency;
+
+    const double errorScale = minError + (maxError - minError) * consistencyCurve;
+    std::normal_distribution distribution(0.0,errorScale / 2.75);
+    const double releaseError = distribution(rng);
+
+    const double actualRelease = angle + releaseError;
+
+    return { velocity, actualRelease, height };
 }
 
+std::pair<double, double> PlayerActions::calculateAngleWindow(const double distance, const double velocity, const double height, const double idealAngle) {
+    constexpr double ANGLE_STEP = 0.01;
+    constexpr double MAX_SEARCH = 30.0;
+    constexpr int MAX_ITERATIONS = static_cast<int>(MAX_SEARCH / ANGLE_STEP);
+
+    double minAngle = idealAngle;
+    double maxAngle = idealAngle;
+    for (int i = 0; i <= MAX_ITERATIONS; i++) {
+        const double angle = idealAngle - i * ANGLE_STEP;
+        const ShotTrajectory shot (velocity, angle, height);
+        if (!shot.shotMade(distance))
+            break;
+
+        minAngle = angle;
+    }
+
+    for (int i = 0; i < MAX_ITERATIONS; i++) {
+
+        const double angle = idealAngle + i * ANGLE_STEP;
+        const ShotTrajectory shot (velocity, angle, height);
+        if (!shot.shotMade(distance))
+            break;
+
+        maxAngle = angle;
+    }
+
+    return { minAngle, maxAngle };
+}

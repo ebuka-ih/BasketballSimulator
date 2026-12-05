@@ -43,18 +43,6 @@ struct ShotTrajectory {
         constexpr double lowerBound = HOOP_HEIGHT - RIM_RAD + BALL_RAD;
         constexpr double upperBound = HOOP_HEIGHT + RIM_RAD - BALL_RAD;
 
-        const bool heightValid = height >= lowerBound && height <= upperBound;
-        const bool descending = slope < 0.0;
-        std::cout << "\n--- SHOT DEBUG ---\n"
-                  << "Hoop distance: " << hoopDistance << '\n'
-                  << "Height at hoop: " << height << '\n'
-                  << "Slope at hoop: " << slope << '\n'
-                  << "Lower bound: " << lowerBound << '\n'
-                  << "Upper bound: " << upperBound << '\n'
-                  << "Height valid: " << std::boolalpha << heightValid << '\n'
-                  << "Descending: " << descending << '\n'
-                  << "Shot made: " << (heightValid && descending) << '\n';
-
         return height >= lowerBound && height <= upperBound && slope < 0.0;
     }
 };

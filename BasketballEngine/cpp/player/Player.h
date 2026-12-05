@@ -8,15 +8,13 @@
 #include <string>
 
 #include "PlayAssignment.h"
-#include "Stats.h"
+#include "Attributes.h"
+#include "../utils/PersistentObject.h"
 class OffensivePlay;
 class Team;
 using namespace std;
 
-class Player {
-    static inline int nextId = 0;
-    const int id;
-
+class Player : public PersistentObject{
 public:
     enum class Position {
         PG,
@@ -38,31 +36,28 @@ private:
     optional<PlayAssignment*> assignment = nullptr;
     Team* team = nullptr;
     bool onCourt = true;
+
     // Route route
     // PathType movementGoal
     // Contract contract
-    // Team team
     // Personality personality
-    Stats stats;
+    Attributes stats;
 public:
-    explicit Player(const Position position) : id(nextId++), position(position), stats(Stats()) {
+    explicit Player(const Position position, const Attributes& attributes) : position(position), stats(attributes) {
     }
-
+    Player(const int id, const Position position, const Attributes& stat) : PersistentObject(id), position(position), stats(stat) {
+    }
     [[nodiscard]] const optional<Coordinate>& getCoordinate() const { return coordinate; }
     [[nodiscard]] OffensivePlay* getCurrentPlay() const;
     [[nodiscard]] PlayAssignment* getPlayAssignment() const;
     [[nodiscard]] Team* getTeam() const { return team; }
-    [[nodiscard]] Stats getStats() const { return stats; }
-
+    [[nodiscard]] Attributes getAttributes() const { return stats; }
+    [[nodiscard]] Attributes& getAttributes() { return stats; }
     void setCoordinate(const Coordinate& pos) { this->coordinate = pos; }
     [[nodiscard]] Position getPosition() const {  return position; }
     [[nodiscard]] string getPositionName() const;
-    [[nodiscard]] int getId() const { return id; }
     [[nodiscard]] bool isOnCourt() const { return onCourt; }
     void setTeam(Team* t) { this->team = t; }
-    bool operator==(const Player& other) const {
-        return id == other.id;
-    }
 };
 
 

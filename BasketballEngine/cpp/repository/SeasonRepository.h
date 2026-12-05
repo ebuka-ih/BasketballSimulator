@@ -1,0 +1,13 @@
+//
+// Created by william on 12/4/2026.
+//
+
+#ifndef BASKETBALLENGINE_SEASONREPOSITORY_H
+#define BASKETBALLENGINE_SEASONREPOSITORY_H
+
+
+class SeasonRepository {
+};
+
+
+#endif //BASKETBALLENGINE_SEASONREPOSITORY_H

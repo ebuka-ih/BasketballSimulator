@@ -1,57 +1,79 @@
 ﻿using System;
-using System.Threading.Tasks;
 using Avalonia.Controls;
-using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Basketball.Services;
 
-namespace Basketball.Views.Game;
+namespace BasketballEngine.Desktop.Views.Game;
 
-public partial class GameView : Window
+public partial class GameView : UserControl
 {
-    private readonly DispatcherTimer uiTimer;
+    private readonly DispatcherTimer _uiTimer;
+    private bool _isUpdating;
     public GameView()
     {
-        int index = 0;
         InitializeComponent();
-        KeyDown += OnKeyDown;
-        StartEngine();
-        uiTimer = new DispatcherTimer
+        _uiTimer = new DispatcherTimer
         {
             Interval = TimeSpan.FromMilliseconds(100)
         };
-        uiTimer.Tick += (_, _) =>
-        {
-            if (!EngineBridge.GetGameSnapshot(0, out var game)) return;
-            GameTime.Text = game.GameClock;
-            HomeScore.Text = game.Home.Score.ToString();
-            AwayScore.Text = game.Away.Score.ToString();
-            ShotClock.Text = ":" + game.ShotClock;
-            Period.Text =  game.Period;
-            var home = game.Home;
-            var away = game.Away;
-            CourtGrid.UpdatePlayers(home, away);
-            index++;
-        };
-        uiTimer.Start();
+        _uiTimer.Tick += OnTimerTick;
+        _uiTimer.Start();
+        var started = EngineBridge.StartGame(0);
+        Console.WriteLine($"Started: {started}");
+        
     }
 
-    private void StartEngine()
+    private static void OnTimerTick(object? sender, EventArgs e)
     {
-        Task.Run(() =>
+        Console.WriteLine("Before snapshot");
+
+        var success = EngineBridge.GetGameSnapshot(0, out var snapshot);
+        snapshot.Print();
+        /*
+        try
         {
-            EngineBridge.hello();
-        });
-    }
-    private void OnKeyDown(object? sender, KeyEventArgs e)
-    {
-        if (e.Key == Key.F11) {
+            if (!EngineBridge.GetGameSnapshot(0, out var game))
+            {
+                return;
+            }
+
+            Console.WriteLine("Snapshot retrieved successfully");
+
+            Console.WriteLine($"Game ID: {game.GameId}");
+            Console.WriteLine($"Home ID: {game.Home.GetId()}");
+            Console.WriteLine($"Away ID: {game.Away.GetId()}");
+            Console.WriteLine("Bananas Dude!");
+
+            Console.WriteLine("Clock: " + game.GetGameClockText());
+
+            Console.WriteLine("Home score: " + game.Home.GetScore());
+
+            Console.WriteLine("Away score: " + game.Away.GetScore());
+
+            Console.WriteLine("Shot clock: " + game.GetShotClockText());
+
+            Console.WriteLine("Period: " + game.GetPeriodText());
+
+            Console.WriteLine("Updating UI...");
+            /*
+            GameTime.Text = game.GetGameClockText();
+            HomeScore.Text = game.Home.GetScore().ToString();
+            AwayScore.Text = game.Away.GetScore().ToString();
+            ShotClock.Text = ":" + game.GetShotClockText();
+            Period.Text = game.GetPeriodText();
+            CourtGrid.UpdatePlayers(game.Home, game.Away);
             
-            WindowState = WindowState == WindowState.FullScreen
-                ? WindowState.Maximized
-                : WindowState.FullScreen;
-
-            e.Handled = true;
         }
+        catch (Exception ex) {
+            Console.WriteLine($"Exception: {ex}");
+        }
+    */
+    }
+    
+    private void OnUnloaded(object? sender, RoutedEventArgs e)
+    {
+        Console.WriteLine("Unloaded");
+        _uiTimer.Stop();
     }
 }

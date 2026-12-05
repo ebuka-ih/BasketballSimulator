@@ -3,7 +3,7 @@ project(BasketballEngine)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_library(BasketballEngine SHARED library.cpp
+add_library(BasketballEngine SHARED EngineContext.cpp
         cpp/arena/Arena.h
         cpp/arena/Arena.cpp
         cpp/fans/Fanbase.h
@@ -45,4 +45,22 @@ add_library(BasketballEngine SHARED library.cpp
         cpp/player/PlayAssignment.cpp
         cpp/game/PlayerActions.h
         cpp/game/PlayerActions.cpp
-        cpp/game/mechanics/shooting/ShotTrajectory.h)
+        cpp/game/mechanics/shooting/ShotTrajectory.h
+        cpp/loggers/ShotLogger.h
+        cpp/loggers/ShotLogger.cpp
+        external_libs/sqlite3.c
+        cpp/player/PlayerGenerator.cpp
+        cpp/sql/DatabaseManager.cpp
+        cpp/sql/DatabaseManager.h
+        cpp/utils/DatabaseHelper.cpp
+        cpp/repository/PlayerRepository.cpp
+        cpp/sql/PreparedStatement.cpp
+        BasketballEngine.cpp
+        cpp/game/GameRunner.cpp
+        cpp/league/League.h
+        cpp/league/League.cpp
+        cpp/utils/PersistentObject.h
+        cpp/repository/TeamRepository.cpp
+        cpp/repository/LeagueRepository.cpp
+        cpp/repository/LeagueRepository.cpp
+        cpp/season/Season.cpp)

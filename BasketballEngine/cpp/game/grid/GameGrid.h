@@ -25,7 +25,7 @@ public:
     bool hasObject(int x, int y) const;
     vector<Player*> getPlayers() const;
 
-    void setCoordinate(Player& player, const Coordinate &coordinate);
+    bool setCoordinate(Player& player, const Coordinate &coordinate);
     void remove(Player& player);
     static double getDistance(const Coordinate& pos1, const Coordinate& pos2);
     double distanceFromBall(const Coordinate& coordinate) const;

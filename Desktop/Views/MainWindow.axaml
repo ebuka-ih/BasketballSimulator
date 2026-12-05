@@ -12,9 +12,14 @@
         WindowState="Maximized"
         WindowStartupLocation="CenterScreen"
         Background="#38342a">
-        <StackPanel Orientation="Vertical">
-                <Button Content="Games" 
-                        Command="{Binding ShowGamePanelCommand}"/>
-                <ContentControl Content="{Binding CurrentViewModel}"/>
-        </StackPanel>
+        <Grid RowDefinitions="Auto,*">
+                <StackPanel Grid.Row="0" Orientation="Vertical">
+                        <Button Content="Games" 
+                                Command="{Binding NavigatePanelCommand}"/>
+                        <Button Content="Game View" 
+                                Command="{Binding NavigateGameCommand}"/>
+                </StackPanel>
+                <ContentControl Grid.Row="1"
+                                Content="{Binding CurrentView}"></ContentControl>
+        </Grid>
 </Window>
