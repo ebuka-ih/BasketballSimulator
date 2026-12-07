@@ -5,7 +5,7 @@
 #include "Team.h"
 using namespace std;
 
-Team::Team() : fanbase(Fanbase(*this)), arena(*this) {
+Team::Team(const string& city, const string& name) : name(name), city(city), fanbase(Fanbase(*this)), arena(*this) {
 }
 void Team::addPlayer(Player& player) {
         player.setTeam(this);
