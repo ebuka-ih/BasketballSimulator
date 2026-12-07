@@ -23,6 +23,10 @@ public static partial class EngineBridge
     [LibraryImport(Dll)]
     [return: MarshalAs(UnmanagedType.I1)]
     public static partial bool StartGame(int gameId);
+    
+    [LibraryImport(Dll, StringMarshalling = StringMarshalling.Utf8)]
+    [return: MarshalAs(UnmanagedType.I1)]
+    public static partial bool CreateLeague(string name, int teams);
 
     [LibraryImport(Dll, EntryPoint = "GetGameSnapshot")] 
     [return: MarshalAs(UnmanagedType.I1)]

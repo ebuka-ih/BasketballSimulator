@@ -3,7 +3,7 @@
 //
 
 #include "PlayerGenerator.h"
-std::unique_ptr<Player> PlayerGenerator::generatePlayer(const Player::Position position) {
+std::unique_ptr<Player> PlayerGenerator::generatePlayer(const Player::Position position, int leagueId) {
     int finishing = randomStat(20, 70);
     int midrange = randomStat(30, 70);
     int threePoint = randomStat(10, 50);
@@ -80,5 +80,5 @@ std::unique_ptr<Player> PlayerGenerator::generatePlayer(const Player::Position p
     }
     const int stat[16] = {finishing, midrange, threePoint, fourPoint, ballHandling, passing, physicalDefense, perimeterDefense, stealing, blocking, rebounding, speed, stamina, clutch, consistency, confidence};
     auto stats = Attributes(stat);
-    return make_unique<Player>(position, stats);
+    return make_unique<Player>(position, stats, leagueId);
 }

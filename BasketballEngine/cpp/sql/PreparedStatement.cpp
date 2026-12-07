@@ -53,9 +53,9 @@ bool PreparedStatement::reset() const {
     if (stmt == nullptr) {
         return false;
     }
-    const int resetResult = sqlite3_reset(stmt);
-    const int clearBindingResult = sqlite3_clear_bindings(stmt);
-    return resetResult == SQLITE_OK && clearBindingResult == SQLITE_OK;
+    sqlite3_reset(stmt);
+    sqlite3_clear_bindings(stmt);
+    return true;
 }
 int PreparedStatement::step() const {
     if (stmt == nullptr) {

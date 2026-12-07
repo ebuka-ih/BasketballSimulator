@@ -4,6 +4,8 @@
 
 #include "League.h"
 
+#include <iostream>
+
 #include "../season/Season.h"
 
 bool League::addTeam(const int teamId) {

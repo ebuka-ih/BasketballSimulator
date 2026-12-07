@@ -12,7 +12,7 @@
 class PlayerGenerator {
     inline static std::mt19937 rng{std::random_device{}()};
     public:
-    static std::unique_ptr<Player> generatePlayer(Player::Position position);
+    static std::unique_ptr<Player> generatePlayer(Player::Position position, int leagueId);
     static int randomStat(const int min, const int max) {
         std::uniform_int_distribution distribution(min, max);
         return distribution(rng);

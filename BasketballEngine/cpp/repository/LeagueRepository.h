@@ -12,7 +12,9 @@
 class LeagueRepository {
     DatabaseManager& manager;
     static constexpr auto LEAGUE_SQL =  R"(INSERT INTO leagues (name) VALUES (?))";
+    static constexpr auto LEAGUE_TEAMS_SQL =  R"(INSERT INTO league_teams (league_id, team_id) VALUES (?, ?))";
     public:
+    bool insertLeague(League& league) const;
     bool save(const League& league) const;
     explicit LeagueRepository(DatabaseManager& manager);
 };

@@ -9,6 +9,7 @@ class PersistentObject {
 protected:
     explicit PersistentObject(const int id = -1) : id(id) {};
 public:
+
     [[nodiscard]] int getId() const { return id; }
     [[nodiscard]] bool hasId() const { return id >= 0; }
 

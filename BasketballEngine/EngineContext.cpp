@@ -239,7 +239,12 @@ bool EngineContext::GetGameSnapshot(const int gameId, GameSnapshot *gameSnapshot
     cout << "SUCCESSFULLY FIRED GAME SNAPSHOT" << endl;
     return true;
 }
-
+bool EngineContext::CreateLeague(const string& name, const int teams) const {
+    if (!engine) {
+        return false;
+    }
+    return engine->createLeague(name, teams);
+}
 
 extern "C" {
     __declspec(dllexport) void hello() {
@@ -253,6 +258,13 @@ extern "C" {
     inline __declspec(dllexport) bool DestroyBasketballEngine() {
         return engineLibrary.DestroyBasketballEngine();
     }
+    inline __declspec(dllexport) bool CreateLeague(const char* name, const int teams) {
+        if (name == nullptr) {
+            return false;
+        }
+        return engineLibrary.CreateLeague( std::string(name), teams);
+    }
+
     __declspec(dllexport)
     bool StartGame(const int gameId) {
         return engineLibrary.StartGame(gameId);

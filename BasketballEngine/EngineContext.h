@@ -1,7 +1,6 @@
 #ifndef BASKETBALLENGINE_LIBRARY_H
 #define BASKETBALLENGINE_LIBRARY_H
 #include "BasketballEngine.h"
-#include "cpp/loggers/ShotLogger.h"
 
 struct GameSnapshot;
 class EngineContext {
@@ -13,22 +12,6 @@ public:
     void GetPlayerPositions(int gameID, Coordinate *positions) const;
     bool GetGameSnapshot(int gameId, GameSnapshot* gameSnapshot) const;
     bool StartGame(int gameId) const;
+    bool CreateLeague(const string &name, int teams) const;
 };
-extern "C" {
-
-    __declspec(dllexport)
-    bool CreateBasketballEngine();
-
-    __declspec(dllexport)
-    bool DestroyBasketballEngine();
-
-    __declspec(dllexport)
-    bool StartGame(int gameId);
-
-    __declspec(dllexport)
-    void GetPlayerPositions(int gameID, Coordinate* positions);
-
-    __declspec(dllexport)
-    bool GetGameSnapshot(int gameId, GameSnapshot* gameSnapshot);
-}
 #endif // BASKETBALLENGINE_LIBRARY_H

@@ -1,0 +1,62 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:BasketballEngine.Desktop.ViewModels"
+             xmlns:controls="clr-namespace:BasketballEngine.Desktop.Controls"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="BasketballEngine.Desktop.Views.Game.LeagueCreatorView"
+             x:DataType="vm:MainViewModel">
+    <Grid RowDefinitions="Auto,*">
+        <Grid ColumnDefinitions="3*,*">
+            <Grid Grid.Column="0"
+                  ColumnDefinitions="*,*,*"
+                  ColumnSpacing="12">
+                <StackPanel Grid.Column="0" Orientation="Vertical">
+                <TextBox
+                    Text="{Binding LeagueName}"
+                    PlaceholderText="League name"
+                    FontSize="32"
+                    Height="55"
+                    Margin="20,20,0,0"
+                    VerticalAlignment="Top"/>
+                <controls:NumberPicker
+                    x:Name="TeamCountPicker"
+                    Minimum="4"
+                    Maximum="64"
+                    Increment="1"
+                    Width="250"
+                    Height="300"
+                    Text="Team Count"
+                    Value="{Binding TeamCount}"
+                    HorizontalAlignment="Left"
+                    Margin="20,20,0,0"/>
+                </StackPanel>
+            </Grid>
+            <StackPanel Grid.Column="1" Orientation="Vertical">
+            </StackPanel>
+        </Grid>
+        <StackPanel Grid.Row="0" Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom">
+            <Button 
+                x:Name="Back" 
+                HorizontalAlignment="Center"
+                Background="DimGray"
+                Width="350"
+                Height="75"
+                CornerRadius="5"
+                Command="{Binding NavigateHomeCommand}">
+            </Button>
+            <Button 
+                x:Name="Create" 
+                HorizontalAlignment="Center"
+                Background="LimeGreen"
+                Width="350"
+                Height="75"
+                CornerRadius="5"
+                Command="{Binding CreateLeagueCommand}">
+            </Button>
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -21,7 +21,7 @@ public:
     League(const int id, const std::string& name) : PersistentObject(id), name(name) {};
 
     [[nodiscard]] const std::string& getName() const {  return name; }
-    [[nodiscard]] const std::vector<int>& getTeams() { return teams; }
+    [[nodiscard]] const std::vector<int>& getTeams() const { return teams; }
     [[nodiscard]] const std::vector<std::unique_ptr<Season>>& getSeasons() const { return seasons; }
     [[nodiscard]] const Season* getSeason(int seasonId) const;
     [[nodiscard]] const Season* getCurrentSeason() const;

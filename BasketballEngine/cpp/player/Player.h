@@ -24,6 +24,7 @@ public:
         C
     };
 private:
+    int leagueId;
     Position position;
     optional<Coordinate> coordinate;
     int experience = 0;
@@ -43,9 +44,9 @@ private:
     // Personality personality
     Attributes stats;
 public:
-    explicit Player(const Position position, const Attributes& attributes) : position(position), stats(attributes) {
+    explicit Player(const Position position, const Attributes& attributes, const int leagueId) : leagueId(leagueId), position(position), stats(attributes) {
     }
-    Player(const int id, const Position position, const Attributes& stat) : PersistentObject(id), position(position), stats(stat) {
+    Player(const int id, const Position position, const Attributes& stat, const int leagueId) : PersistentObject(id), leagueId(leagueId), position(position), stats(stat) {
     }
     [[nodiscard]] const optional<Coordinate>& getCoordinate() const { return coordinate; }
     [[nodiscard]] OffensivePlay* getCurrentPlay() const;

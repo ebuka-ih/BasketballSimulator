@@ -4,13 +4,16 @@
 
 #include "TeamRepository.h"
 
+#include <iostream>
+#include <ostream>
+
 #include "../sql/PreparedStatement.h"
 
-bool TeamRepository::save(const Team& team) const {
+bool TeamRepository::save(Team& team) const {
     return saveTeam(team);
 }
 
-bool TeamRepository::save(const Team& team, const int seasonId) const {
+bool TeamRepository::save(Team& team, const int seasonId) const {
     if (!manager.beginTransaction()) {
         return false;
     }
@@ -22,21 +25,26 @@ bool TeamRepository::save(const Team& team, const int seasonId) const {
     }
     return manager.commitTransaction();
 }
-bool TeamRepository::saveTeam(const Team& team) const {
+bool TeamRepository::saveTeam(Team& team) const {
     const PreparedStatement statement(manager.getDatabase(), TEAM_SQL);
 
     if (!statement.isValid()) {
         return false;
     }
-    if (!statement.bindText(1, "NAME NAME NAME") ||
+    if (!statement.bindText(1, team.getName()) ||
         !statement.bindText(2, team.abbreviationTemp) ||
-        !statement.bindText(3, team.cityTemp) ||
+        !statement.bindText(3, team.getCity()) ||
         !statement.bindInt(4, team.budgetTemp) ||
         !statement.bindInt(5, team.moneyTemp) ||
         !statement.bindInt(6, team.fansTemp)) {
         return false;
         }
-    return statement.execute();
+    if (!statement.execute()) {
+        return false;
+    }
+    const int id = static_cast<int>(sqlite3_last_insert_rowid(manager.getDatabase()));
+    team.setId(id);
+    return true;
 }
 bool TeamRepository::saveRoster(const Team& team, const int seasonId) const {
     const PreparedStatement statement(manager.getDatabase(), TEAM_ROSTER_SQL);

@@ -13,7 +13,7 @@
 
 class PlayerRepository {
     DatabaseManager& manager;
-    static constexpr auto PLAYER_SQL = R"(INSERT INTO players (id, position) VALUES (?, ?) ON CONFLICT(id) DO UPDATE SET position = excluded.position)";
+    static constexpr auto PLAYER_SQL = R"(INSERT INTO players (id, position, league_id) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET position = excluded.position)";
     unordered_map<int, unique_ptr<Player>> cache;
 
     public:

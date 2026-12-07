@@ -262,12 +262,13 @@ bool DatabaseManager::createTables() const {
      , {"created_at", "TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP"}})) {
         return false;
 }
-    if (!DatabaseHelper::createTable(db, "league_teams", {
-    {"league_id", "INTEGER NOT NULL"},
-    {"team_id", "INTEGER NOT NULL"},
-    {"PRIMARY KEY (league_id, team_id)", ""},
-    {"FOREIGN KEY (league_id)", "REFERENCES leagues(id) ON DELETE CASCADE"},
-    {"FOREIGN KEY (team_id)", "REFERENCES teams(id) ON DELETE CASCADE"}})) {
+    if (!DatabaseHelper::createTable(db, "league_teams",
+{{"league_id", "INTEGER NOT NULL"},
+       {"team_id", "INTEGER NOT NULL"},
+    },{
+       "PRIMARY KEY (league_id, team_id)",
+       "FOREIGN KEY (league_id) REFERENCES leagues(id) ON DELETE CASCADE",
+       "FOREIGN KEY (team_id) REFERENCES teams(id) ON DELETE CASCADE"})) {
         return false;
     }
     cout << "ALL TABLES CREATED" << endl;

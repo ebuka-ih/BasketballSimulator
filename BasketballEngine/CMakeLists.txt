@@ -63,4 +63,6 @@ add_library(BasketballEngine SHARED EngineContext.cpp
         cpp/repository/TeamRepository.cpp
         cpp/repository/LeagueRepository.cpp
         cpp/repository/LeagueRepository.cpp
-        cpp/season/Season.cpp)
+        cpp/season/Season.cpp
+        cpp/utils/NameGenerator.h
+        cpp/utils/NameGenerator.cpp)

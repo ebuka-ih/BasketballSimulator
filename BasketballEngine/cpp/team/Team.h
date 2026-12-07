@@ -26,7 +26,8 @@ class Team : public PersistentObject{
     int regularSeasonLosses = 0;
     double totalBalance = 0;
 
-
+    string name;
+    string city;
     Fanbase fanbase;
     unique_ptr<Coach> coach;
     unique_ptr<Analyst> analyst;
@@ -39,18 +40,18 @@ public:
     int moneyTemp = 800000;
     int budgetTemp = 100000;
     int fansTemp = 10000;
-    std::string cityTemp = "BANANA CITY";
 
-    explicit Team();
+    explicit Team(const string &city, const string &name);
     explicit Team(const int id) : PersistentObject(id), fanbase(Fanbase(*this)), arena(*this) {
     }
     void addPlayer(Player& player);
     void removePlayer(int playerId);
     [[nodiscard]] vector<unique_ptr<Player>>& getPlayers() { return players; }
     [[nodiscard]] const vector<unique_ptr<Player>>& getPlayers() const { return players; }
-
     [[nodiscard]] int getWins() const { return wins; }
     [[nodiscard]] int getLosses() const { return losses; }
+    [[nodiscard]] string getCity() const { return city; }
+    [[nodiscard]] string getName() const { return name; }
     [[nodiscard]] int getRegularSeasonWins() const { return regularSeasonWins; }
     [[nodiscard]] int getRegularSeasonLosses() const { return regularSeasonLosses; }
     [[nodiscard]] double getTotalBalance() const { return totalBalance; }

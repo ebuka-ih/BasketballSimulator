@@ -3,7 +3,6 @@
         xmlns:vm="using:BasketballEngine.Desktop.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:controls="clr-namespace:Basketball.Controls"
         mc:Ignorable="d" d:DesignWidth="1920" d:DesignHeight="1080"
         x:Class="BasketballEngine.Desktop.Views.MainWindow"
         x:DataType="vm:MainViewModel"
@@ -12,14 +11,5 @@
         WindowState="Maximized"
         WindowStartupLocation="CenterScreen"
         Background="#38342a">
-        <Grid RowDefinitions="Auto,*">
-                <StackPanel Grid.Row="0" Orientation="Vertical">
-                        <Button Content="Games" 
-                                Command="{Binding NavigatePanelCommand}"/>
-                        <Button Content="Game View" 
-                                Command="{Binding NavigateGameCommand}"/>
-                </StackPanel>
-                <ContentControl Grid.Row="1"
-                                Content="{Binding CurrentView}"></ContentControl>
-        </Grid>
+        <ContentControl Content="{Binding CurrentView}"></ContentControl>
 </Window>

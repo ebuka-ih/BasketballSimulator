@@ -38,14 +38,14 @@ class TeamRepository {
         ");)";
 
     unordered_map<int, unique_ptr<Team>> cache;
-    bool saveTeam(const Team& team) const;
+    bool saveTeam(Team& team) const;
     bool saveRoster(const Team& team, int seasonId) const;
     bool saveStats(const Team& team, int seasonId) const;
 
 public:
     explicit TeamRepository(DatabaseManager& manager) : manager(manager) {}
-    bool save(const Team& team) const;
-    bool save(const Team& team, int seasonId) const;
+    bool save(Team& team) const;
+    bool save(Team& team, int seasonId) const;
 
     bool saveAll() const;
     Team* getTeam(int id);
